@@ -14,7 +14,7 @@ Thahiruddin, M., Khotijah, S., Fajar, M., & Farras, A. E. (2025).
    Zeta - Math Journal, 10(1), 39-50.
    https://doi.org/10.31102/zeta.2025.10.1.39-50
 
-## 3. Dataset
+## 4. Dataset
 
 - Dataset: Scikit-learn Digits
 - Total samples: 1,797
@@ -34,7 +34,7 @@ Thahiruddin, M., Khotijah, S., Fajar, M., & Farras, A. E. (2025).
 
 Stratified splitting was performed with random state 42.
 
-## 4. Research Reference
+## 5. Research Reference
 
 **Dataset documentation:**  
 https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
@@ -44,11 +44,11 @@ https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticR
 
 These technical references explain the dataset and the baseline classification algorithm.
 
-## 5. Hypothesis
+## 6. Hypothesis
 
 Adding Gaussian noise to the training data will improve the model's robustness to noisy handwritten digit images while maintaining reasonable accuracy on clean images.
 
-## 6. Methodology
+## 7. Methodology
 
 ### Baseline Model
 - Algorithm: Logistic Regression
@@ -63,7 +63,7 @@ Adding Gaussian noise to the training data will improve the model's robustness t
 
 Both models were evaluated on the same clean and noisy validation and test datasets.
 
-## 7. Experimental Results
+## 8. Experimental Results
 
 | Metric | Baseline | Proposed |
 |---|---:|---:|
@@ -79,7 +79,7 @@ Both models were evaluated on the same clean and noisy validation and test datas
 - The proposed method showed a small improvement in noisy-input robustness.
 - The improvement was modest and involved a small clean-accuracy trade-off.
 
-## 8. Failure Analysis
+## 9. Failure Analysis
 
 Three validation cases were inspected:
 
@@ -91,7 +91,7 @@ Three validation cases were inspected:
 
 These cases demonstrate that noise can affect predictions differently across handwritten digits.
 
-## 9. Reusable Inference Component
+## 10. Reusable Inference Component
 
 The inference function:
 - Accepts a normalized 8×8 image.
@@ -129,7 +129,7 @@ The experiment suggests that Gaussian noise augmentation can provide a modest im
 ### References
 1. Scikit-learn Digits Dataset: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
 2. Scikit-learn Logistic Regression: https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
-## 10. CPU Latency Benchmark
+## 11. CPU Latency Benchmark
 
 A warm-up prediction was performed before measuring the first 20 clean validation images individually.
 
@@ -152,7 +152,7 @@ The proposed model was evaluated on 360 noisy validation images using a confiden
 
 The review mechanism helps identify uncertain predictions. Out of 360 noisy validation cases, 156 were sent for review and 204 were accepted. Only 1 accepted prediction was incorrect.
 
-## 11. Limitations
+## 12. Limitations
 
 - Only the Scikit-learn Digits dataset was used.
 - Images are small 8×8 grayscale samples.
@@ -162,7 +162,7 @@ The review mechanism helps identify uncertain predictions. Out of 360 noisy vali
 - Real-world handwriting and other noise types were not tested.
 - Latency was measured on only 20 validation images.
 
-## 12. Dependencies
+## 13. Dependencies
 
 - Python
 - NumPy
@@ -175,17 +175,17 @@ Install dependencies:
 pip install numpy scikit-learn matplotlib
 ```
 
-## 13. How to Run
+## 14. How to Run
 
 1. Open `AI4BD_Research_Assessment.ipynb` in Google Colab.
 2. Select a CPU runtime.
 3. Run the notebook cells in order.
 4. Review the baseline, proposed model, evaluation, inference and latency outputs.
 
-## 14. AI Use Disclosure
+## 15. AI Use Disclosure
 
 AI assistance was used for learning, understanding concepts, debugging code, and organizing project documentation. The code was executed and the reported results were obtained from the experiments conducted in Google Colab.
 
-## 15. Conclusion
+## 16. Conclusion
 
 Gaussian noise augmentation produced a small improvement in noisy test accuracy, while slightly reducing clean test accuracy. The experiment demonstrates a practical trade-off between clean-input performance and robustness to noisy input in a lightweight classification model.
