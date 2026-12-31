@@ -133,6 +133,18 @@ A warm-up prediction was performed before measuring the first 20 clean validatio
 | Mean latency | 1.5994 ms |
 | Minimum latency | 0.4031 ms |
 | Maximum latency | 7.1994 ms |
+### Noisy Validation Review Analysis
+
+The proposed model was evaluated on 360 noisy validation images using a confidence threshold of 0.92.
+
+| Metric | Result |
+|---|---:|
+| Total Validation Cases | 360 |
+| Accepted Predictions | 204 |
+| Sent to Review | 156 |
+| Incorrect Accepted Predictions | 1 |
+
+The review mechanism helps identify uncertain predictions. Out of 360 noisy validation cases, 156 were sent for review and 204 were accepted. Only 1 accepted prediction was incorrect.
 
 ## 11. Limitations
 
