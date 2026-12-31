@@ -103,6 +103,26 @@ Validation threshold results:
 
 The zero-error observation applies only to this validation set.
 
+## Research Understanding
+
+### Main Idea
+The project uses a lightweight Logistic Regression classifier to recognize handwritten digits from the Scikit-learn Digits dataset.
+
+### Problem Addressed
+The main problem is that noisy input images can reduce the accuracy of handwritten digit recognition models. Noise may change important pixel patterns and lead to incorrect predictions.
+
+### Research Hypothesis
+Adding Gaussian noise to the training data may improve the model's robustness to noisy handwritten digit images.
+
+### Experimental Observation
+The baseline model achieved 92.22% noisy test accuracy, while the proposed model achieved 92.78%. This represents a small improvement of 0.56 percentage points. However, clean test accuracy decreased slightly from 95.56% to 95.28%.
+
+### Understanding and Conclusion
+The experiment suggests that Gaussian noise augmentation can provide a modest improvement in noisy-input recognition. However, the improvement is limited, and further experiments with different noise levels and datasets would be needed.
+
+### References
+1. Scikit-learn Digits Dataset: https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
+2. Scikit-learn Logistic Regression: https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression
 ## 10. CPU Latency Benchmark
 
 A warm-up prediction was performed before measuring the first 20 clean validation images individually.
