@@ -1,2 +1,153 @@
-# AI4BD-Robust-Digit-Recognition
-Lightweight AI model for robust handwritten digit recognition under noisy input.
+# Robust Handwritten Digit Recognition Under Noisy Input
+
+## 1. Research Question
+
+How can a lightweight AI model remain reliable when input becomes noisy?
+
+## 2. Project Overview
+
+This project investigates lightweight handwritten digit recognition using the Scikit-learn Digits dataset. It compares a baseline Logistic Regression model with a proposed model trained using Gaussian noise augmentation.
+
+## 3. Dataset
+
+- Dataset: Scikit-learn Digits
+- Total samples: 1,797
+- Image dimensions: 8 × 8 grayscale
+- Number of classes: 10 (digits 0–9)
+- Features: 64
+- Pixel normalization: Original pixel values divided by 16.
+
+### Data Split
+
+| Dataset | Samples |
+|---|---:|
+| Training | 1,077 |
+| Validation | 360 |
+| Test | 360 |
+| Total | 1,797 |
+
+Stratified splitting was performed with random state 42.
+
+## 4. Research Reference
+
+**Dataset documentation:**  
+https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html
+
+**Logistic Regression documentation:**  
+https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html
+
+These technical references explain the dataset and the baseline classification algorithm.
+
+## 5. Hypothesis
+
+Adding Gaussian noise to the training data will improve the model's robustness to noisy handwritten digit images while maintaining reasonable accuracy on clean images.
+
+## 6. Methodology
+
+### Baseline Model
+- Algorithm: Logistic Regression
+- max_iter: 1000
+- random_state: 42
+
+### Proposed Model
+- Algorithm: Logistic Regression
+- Training data: Original clean data + Gaussian-noisy copies
+- Gaussian noise standard deviation: 0.20
+- Pixel values clipped to [0, 1].
+
+Both models were evaluated on the same clean and noisy validation and test datasets.
+
+## 7. Experimental Results
+
+| Metric | Baseline | Proposed |
+|---|---:|---:|
+| Validation Clean Accuracy | 97.22% | 96.39% |
+| Validation Noisy Accuracy | 91.39% | 92.22% |
+| Test Clean Accuracy | 95.56% | 95.28% |
+| Test Noisy Accuracy | 92.22% | 92.78% |
+
+### Key Findings
+
+- Noisy test accuracy improved by 0.56 percentage points.
+- Clean test accuracy decreased by 0.28 percentage points.
+- The proposed method showed a small improvement in noisy-input robustness.
+- The improvement was modest and involved a small clean-accuracy trade-off.
+
+## 8. Failure Analysis
+
+Three validation cases were inspected:
+
+| Case ID | Actual | Clean Prediction | Noisy Prediction |
+|---:|---:|---:|---:|
+| 17 | 7 | 7 | 4 |
+| 77 | 2 | 1 | 7 |
+| 1 | 1 | 1 | 1 |
+
+These cases demonstrate that noise can affect predictions differently across handwritten digits.
+
+## 9. Reusable Inference Component
+
+The inference function:
+- Accepts a normalized 8×8 image.
+- Returns the predicted digit.
+- Returns a confidence score.
+- Returns ACCEPT or REVIEW.
+- Rejects invalid image shapes and invalid pixel values.
+
+Selected confidence threshold: **0.92**
+
+Validation threshold results:
+- Accepted predictions: 261
+- Review predictions: 99
+- Incorrect accepted predictions: 0
+
+The zero-error observation applies only to this validation set.
+
+## 10. CPU Latency Benchmark
+
+A warm-up prediction was performed before measuring the first 20 clean validation images individually.
+
+| Metric | Result |
+|---|---:|
+| Number of images | 20 |
+| Mean latency | 1.5994 ms |
+| Minimum latency | 0.4031 ms |
+| Maximum latency | 7.1994 ms |
+
+## 11. Limitations
+
+- Only the Scikit-learn Digits dataset was used.
+- Images are small 8×8 grayscale samples.
+- Only Gaussian noise with standard deviation 0.20 was evaluated.
+- The noisy accuracy improvement was modest.
+- Confidence scores are not guaranteed to be calibrated probabilities.
+- Real-world handwriting and other noise types were not tested.
+- Latency was measured on only 20 validation images.
+
+## 12. Dependencies
+
+- Python
+- NumPy
+- Scikit-learn
+- Matplotlib
+
+Install dependencies:
+
+```bash
+pip install numpy scikit-learn matplotlib
+```
+
+## 13. How to Run
+
+1. Open `AI4BD_Research_Assessment.ipynb` in Google Colab.
+2. Select a CPU runtime.
+3. Run the notebook cells in order.
+4. Review the baseline, proposed model, evaluation, inference and latency outputs.
+
+## 14. AI Use Disclosure
+
+AI assistance was used for learning, understanding concepts, debugging code, and organizing project documentation. The code was executed and the reported results were obtained from the experiments conducted in Google Colab.
+
+## 15. Conclusion
+
+Gaussian noise augmentation produced a small improvement in noisy test accuracy, while slightly reducing clean test accuracy. The experiment demonstrates a practical trade-off between clean-input performance and robustness to noisy input in a lightweight classification model.
