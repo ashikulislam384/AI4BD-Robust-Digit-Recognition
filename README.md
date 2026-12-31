@@ -7,6 +7,12 @@ How can a lightweight AI model remain reliable when input becomes noisy?
 ## 2. Project Overview
 
 This project investigates lightweight handwritten digit recognition using the Scikit-learn Digits dataset. It compares a baseline Logistic Regression model with a proposed model trained using Gaussian noise augmentation.
+## 3.Research References
+Thahiruddin, M., Khotijah, S., Fajar, M., & Farras, A. E. (2025).
+   A Robustness Study of Multi-Layer Perceptrons and Logistic
+   Regression to Data Perturbation: MNIST Dataset.
+   Zeta - Math Journal, 10(1), 39-50.
+   https://doi.org/10.31102/zeta.2025.10.1.39-50
 
 ## 3. Dataset
 
